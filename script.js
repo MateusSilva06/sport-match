@@ -1,6 +1,6 @@
 'use strict';
 // Cole aqui a URL pública do aplicativo da Web do Google Apps Script, terminada em /exec.
-const apiUrl = '';
+const apiUrl = 'https://script.google.com/macros/s/AKfycbxGOwab-UPGuGfbbmRBc6nOBQxmKaD9_4EmrsXbcAfzquaSGfJ2dihQHSzxDJoMfX2www/exec';
 const apiConfigured = /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(apiUrl);
 const sports = ['Futebol', 'Vôlei', 'Basquete', 'Tênis', 'Futsal', 'Beach tennis', 'Tênis de mesa', 'Corrida', 'Ciclismo', 'Skate', 'Handebol', 'Outros'];
 const icons = [
