@@ -1,4 +1,7 @@
 'use strict';
+// Cole aqui a URL pública do aplicativo da Web do Google Apps Script, terminada em /exec.
+const apiUrl = '';
+const apiConfigured = /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(apiUrl);
 const sports = ['Futebol', 'Vôlei', 'Basquete', 'Tênis', 'Futsal', 'Beach tennis', 'Tênis de mesa', 'Corrida', 'Ciclismo', 'Skate', 'Handebol', 'Outros'];
 const icons = [
   '<circle cx="20" cy="20" r="15"/><path d="m20 13 6 4-2 7h-8l-2-7 6-4Zm0 0V5m6 12 8-3m-10 10 5 8m-13-8-5 8m3-15-8-3"/>',
@@ -15,22 +18,19 @@ const interestForm = $('#interestForm');
 let currentProfile = 'athlete';
 let lastTrigger;
 let sportsIndex = 0;
-let centralMode = false;
 const priceOptions = {
   athlete: [['0','Não pagaria'],['5','R$ 5'],['10','R$ 10'],['15','R$ 15'],['20','R$ 20'],['other','Outro valor'],['unsure','Ainda não sei']],
   partner: [['0','Não pagaria'],['20','R$ 20'],['40','R$ 40'],['60','R$ 60'],['100','R$ 100'],['other','Outro valor'],['unsure','Ainda não sei']]
 };
-const modeReady = (async () => {
-  if (location.protocol === 'http:' || location.protocol === 'https:') {
-    try {
-      const response = await fetch('api/status', {cache:'no-store', signal:AbortSignal.timeout(3500)});
-      if (response.ok) centralMode = (await response.json()).sportMatch === true;
-    } catch { /* A prévia continua funcionando sem servidor. */ }
-  }
-  $('#storageMode').textContent = centralMode ? 'Modo de coleta centralizada.' : 'Prévia local: respostas ficam apenas neste navegador.';
-  $('#demoTools').hidden = centralMode;
-  return centralMode;
-})();
+$('#storageMode').textContent = apiConfigured
+  ? 'Pesquisa acadêmica — envio ao Google Planilhas.'
+  : 'Coleta temporariamente indisponível: integração ainda não configurada.';
+// Mantém a exportação apenas para recuperar respostas antigas deste navegador.
+try {
+  $('#demoTools').hidden = localRecords().length === 0;
+} catch {
+  $('#demoTools').hidden = true;
+}
 function renderSports() {
   const list = $('#sportsList');
   list.replaceChildren();
@@ -71,8 +71,9 @@ function openInterest(profile, trigger, sport='') {
     inputField('Cidade / UF','city','text',true,'maxlength="100" placeholder="Ex.: Diamantina / MG"') + sportField() +
     (partner ? '<label class="field">Tipo de espaço<select name="venueType" required><option value="">Selecione</option><option>Quadra / arena privada</option><option>Clube</option><option>Ginásio</option><option>Outro espaço esportivo</option></select></label>' : '<label class="field">Frequência de prática <span>(opcional)</span><select name="frequency"><option value="">Selecione</option><option>Diariamente</option><option>Semanalmente</option><option>Mensalmente</option><option>Raramente</option><option>Ainda não pratico</option></select></label>');
   if (sport) $('[name="sport"]', interestForm).value = sport;
-  $('#dialogMode').textContent = 'Verificando modo de registro…';
-  modeReady.then(() => { $('#dialogMode').textContent = centralMode ? 'Os dados serão enviados ao servidor da pesquisa.' : 'Prévia local: os dados ficarão somente neste navegador.'; });
+  $('#dialogMode').textContent = apiConfigured
+    ? 'Os dados serão enviados à planilha privada da equipe acadêmica.'
+    : 'A coleta está indisponível no momento. Nenhum dado será registrado.';
   interestDialog.showModal();
 }
 $$('[data-open]').forEach(button => button.addEventListener('click', () => openInterest(button.dataset.open, button)));
@@ -83,25 +84,49 @@ $('#privacyInForm').addEventListener('click', () => privacyDialog.showModal());
 for (const dialog of [interestDialog, privacyDialog]) dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
 function localRecords() { return JSON.parse(localStorage.getItem(storageKey) || '[]'); }
 async function saveRecord(record) {
-  await modeReady;
-  if (centralMode) {
-    const response = await fetch('api/responses', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(record)});
-    if (!response.ok) throw new Error('Não foi possível registrar no servidor. Tente novamente.');
-  } else {
-    const records = localRecords(); records.push({...record, createdAt:new Date().toISOString()});
-    localStorage.setItem(storageKey, JSON.stringify(records));
+  if (!apiConfigured) {
+    throw new Error('Coleta indisponível: a equipe ainda precisa configurar a integração com o Google Planilhas.');
+  }
+  let response;
+  try {
+    response = await fetch(apiUrl, {
+      method: 'POST',
+      headers: {'Content-Type': 'text/plain;charset=UTF-8'},
+      redirect: 'follow',
+      credentials: 'omit',
+      body: JSON.stringify(record)
+    });
+  } catch {
+    throw new Error('Não foi possível confirmar o envio. A resposta pode ter sido recebida; evite envios repetidos.');
+  }
+  if (!response.ok) {
+    throw new Error('Não foi possível confirmar o envio (HTTP ' + response.status + ').');
+  }
+  let result;
+  try {
+    result = await response.json();
+  } catch {
+    throw new Error('O servidor não retornou uma confirmação válida. Verifique a implantação do Apps Script.');
+  }
+  if (result?.success !== true) {
+    throw new Error('O servidor não confirmou o registro. Entre em contato com a equipe.');
   }
 }
 async function submitRecord(form, record) {
   const button = $('button[type="submit"]', form);
-  button.disabled = true; showStatus(form, 'Registrando…');
+  if (button.disabled) return;
+  button.disabled = true;
+  showStatus(form, 'Enviando resposta…');
   try {
     await saveRecord(record);
     form.reset();
     if (form.dataset.price) toggleOther(form);
-    showStatus(form, centralMode ? 'Resposta registrada. Obrigado por participar!' : 'Resposta salva neste navegador para teste. Não foi enviada à equipe.');
-  } catch (error) { showStatus(form, error.message || 'Não foi possível registrar. Verifique o navegador e tente novamente.', true); }
-  finally { button.disabled = false; }
+    showStatus(form, 'Resposta registrada. Obrigado por participar!');
+  } catch (error) {
+    showStatus(form, error.message || 'Não foi possível confirmar o registro.', true);
+  } finally {
+    button.disabled = false;
+  }
 }
 interestForm.addEventListener('submit', event => {
   event.preventDefault();
@@ -149,7 +174,7 @@ $('#exportDemo').addEventListener('click', () => {
 });
 $('#clearDemo').addEventListener('click', () => {
   if (confirm('Apagar todas as respostas de teste deste navegador?')) {
-    try { localStorage.removeItem(storageKey); $('#storageMode').textContent = 'Prévia local: registros de teste apagados.'; }
+    try { localStorage.removeItem(storageKey); $('#demoTools').hidden = true; }
     catch { $('#storageMode').textContent = 'Não foi possível apagar os registros locais.'; }
   }
 });
