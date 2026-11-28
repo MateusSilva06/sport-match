@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Conheça o Sport Match, projeto acadêmico da UFVJM para conectar praticantes, equipes e espaços esportivos em Diamantina.">
+  <title>Sport Match | Encontre seu próximo jogo</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <header class="header" id="inicio">
+    <div class="container nav">
+      <a class="brand" href="#inicio" aria-label="Sport Match, início"><img src="assets/logo.webp" alt="Sport Match" width="142" height="72"><span>Projeto acadêmico · UFVJM</span></a>
+      <nav aria-label="Navegação principal">
+        <a href="#descobrir">Descobrir</a><a href="#planos">Pesquisa de preço</a><a href="#parcerias">Parcerias</a>
+        <button class="btn btn-dark nav-cta" type="button" data-open="athlete">Fique por dentro</button>
+      </nav>
+    </div>
+  </header>
+  <main id="conteudo">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="dot"></span> EM VALIDAÇÃO · DIAMANTINA, MG</p>
+          <h1>A sua vontade de jogar não espera <em>a sua galera responder.</em></h1>
+          <p class="lead">Encontre novos atletas, descubra onde e quando jogar e desafie jogadores da sua região. Tudo isso em uma proposta feita para quem vive o esporte.</p>
+          <div class="actions"><button class="btn btn-primary" type="button" data-open="athlete">Fique por dentro <span aria-hidden="true">↗</span></button><a class="btn btn-outline" href="#descobrir">Conheça a proposta</a></div>
+          <p class="small muted">Cadastro de interesse gratuito. O aplicativo ainda não está disponível.</p>
+        </div>
+        <div class="hero-visual" aria-label="Quadra esportiva ilustrativa">
+          <img src="assets/quadra.webp" alt="Quadra poliesportiva ao ar livre" width="347" height="203">
+          <div class="hero-tag"><span class="dot"></span> Onde. Quando. Com quem.</div>
+          <div class="visual-caption"><span>01 / A PROPOSTA</span><strong>O próximo jogo começa aqui.</strong></div>
+        </div>
+      </div>
+    </section>
+    <aside class="academic"><div class="container academic-inner"><span class="academic-mark" aria-hidden="true">i</span><div><strong>Somos um projeto acadêmico, não um aplicativo em operação.</strong><p>Desenvolvido por estudantes de Sistemas de Informação na disciplina de Empreendedorismo da UFVJM. Esta página pesquisa interesse e viabilidade; não realiza reservas nem cobranças.</p></div></div></aside>
+    <section id="descobrir" class="section container">
+      <p class="eyebrow">01 / CONHEÇA A PROPOSTA</p><h2>Mais jogo. <em>Menos desencontro.</em></h2><p class="section-intro">Seja você iniciante, recém-chegado à cidade ou atleta experiente, queremos facilitar a descoberta de pessoas, partidas e espaços esportivos.</p>
+      <div class="feature-grid">
+        <article class="feature"><div class="feature-image map-image"><img src="assets/mapa.webp" alt="Ilustração de mapa com marcadores de localização" loading="lazy"><span class="image-note">Ilustração</span></div><div class="feature-body"><span class="feature-num">01 / CONEXÃO</span><h3>Encontre novos parceiros</h3><p>Descubra praticantes, grupos e partidas por modalidade e região. Complete sua equipe ou encontre alguém para jogar.</p></div></article>
+        <article class="feature"><div class="feature-image rank-image" aria-label="Exemplo fictício de ranking"><div class="rank-head"><span>RANKING LOCAL</span><span>EXEMPLO</span></div><div class="rank-row"><b>01</b><span>Equipe A</span><i style="--bar:90%"></i><strong>980</strong></div><div class="rank-row"><b>02</b><span>Equipe B</span><i style="--bar:72%"></i><strong>760</strong></div><div class="rank-row"><b>03</b><span>Equipe C</span><i style="--bar:52%"></i><strong>540</strong></div></div><div class="feature-body"><span class="feature-num">02 / COMPETIÇÃO</span><h3>Deixe sua marca</h3><p>Desafie outros jogadores ou equipes, confirme resultados com os participantes e acompanhe sua evolução nos rankings individuais e coletivos.</p></div></article>
+        <article class="feature"><div class="feature-image"><img src="assets/quadra.webp" alt="Quadra com marcações de diferentes esportes" loading="lazy"><span class="image-note">Ilustração</span></div><div class="feature-body"><span class="feature-num">03 / DESCOBERTA</span><h3>Descubra lugares para jogar</h3><p>Conheça espaços públicos e, futuramente, quadras privadas parceiras com localização, horários, disponibilidade e preços informados pelos gestores.</p></div></article>
+      </div>
+    </section>
+    <section class="sports-section"><div class="container sports-layout"><div><p class="eyebrow">02 / MULTIESPORTES</p><h2>Falta gente?<br><em>Aqui sobra jogo.</em></h2><p class="muted">Qual é a sua modalidade? Queremos entender quais esportes priorizar no desenvolvimento.</p></div><div><div class="sports-list" id="sportsList" aria-label="Modalidades esportivas"></div><div class="sports-controls"><button type="button" class="arrow" id="prevSport" aria-label="Modalidades anteriores">←</button><span id="sportsPage" class="small muted" aria-live="polite"></span><button type="button" class="arrow" id="nextSport" aria-label="Próximas modalidades">→</button></div><p class="small muted">Escolha uma modalidade para iniciar seu cadastro de interesse.</p></div></div></section>
+    <section id="planos" class="section container">
+      <p class="eyebrow">03 / VALIDAÇÃO DO MODELO DE NEGÓCIO</p><h2>Quanto vale <em>essa solução para você?</em></h2><p class="section-intro">Ajude a definir o modelo de negócio do Sport Match. As perguntas abaixo são hipotéticas, independentes do cadastro de interesse e não exigem dados de contato. Não há contratação, cobrança ou obrigação de pagar.</p>
+      <div class="price-grid">
+        <article class="price-card"><span class="pill">PARA PRATICANTES</span><h3>Sport Match Premium</h3><p class="muted">A proposta inclui uma versão básica gratuita para encontrar pessoas, partidas e locais. O premium poderia oferecer alterações adicionais de modalidades (além de duas gratuitas) e estatísticas avançadas.</p><div class="price-reference"><span>Hipótese de referência</span><strong>R$ 10 <small>/ mês</small></strong></div><form id="athletePrice" data-price="athlete"><fieldset><legend>Qual o valor máximo que você pagaria por mês pelo Premium?</legend><div class="options" data-options="athlete"></div></fieldset><label class="field conditional" hidden>Outro valor mensal (R$)<input type="number" name="otherPrice" min="0.01" max="10000" step="0.01" disabled></label><label class="field">Qual benefício mais interessa? <span>(opcional)</span><select name="benefit"><option value="">Selecione</option><option>Estatísticas avançadas</option><option>Alterações adicionais de modalidades</option><option>Organização de ligas e equipes</option><option>Convites prioritários</option><option>Nenhum / outro</option></select></label><button class="btn btn-primary full" type="submit">Registrar minha opinião</button><p class="form-status" role="status"></p></form></article>
+        <article class="price-card partner-price"><span class="pill">PARA ESTABELECIMENTOS</span><h3>Sport Match Parceiro</h3><p class="muted">Divulgação da quadra no mapa, informações de funcionamento, valores de aluguel, disponibilidade e contato direto com praticantes. O aluguel seria pago diretamente ao estabelecimento.</p><div class="price-reference"><span>Taxa mensal em avaliação</span><strong>Preço a definir</strong></div><form id="partnerPrice" data-price="partner"><fieldset><legend>Qual o valor máximo que você pagaria por mês para divulgar seu espaço?</legend><div class="options" data-options="partner"></div></fieldset><label class="field conditional" hidden>Outro valor mensal (R$)<input type="number" name="otherPrice" min="0.01" max="10000" step="0.01" disabled></label><label class="field">Qual benefício mais interessa? <span>(opcional)</span><select name="benefit"><option value="">Selecione</option><option>Mais visibilidade na região</option><option>Preencher horários ociosos</option><option>Divulgar preços e horários</option><option>Receber contatos de novos clientes</option><option>Nenhum / outro</option></select></label><button class="btn btn-primary full" type="submit">Registrar minha opinião</button><p class="form-status" role="status"></p></form></article>
+      </div>
+      <p class="small muted price-note">As respostas medem intenção declarada, não compras efetivas. Os benefícios e valores estão sujeitos a mudanças após a pesquisa.</p>
+    </section>
+    <section id="parcerias" class="partner-section"><div class="container partner-layout"><div><p class="eyebrow">04 / ESPAÇOS ESPORTIVOS</p><h2>Sua quadra. <em>Novos jogadores.</em></h2><p>Tem uma quadra, arena, clube ou outro espaço esportivo? Queremos conhecer seu negócio e entender como a divulgação no Sport Match poderia ajudar a alcançar novos praticantes.</p><button class="btn btn-primary" type="button" data-open="partner">Divulgue sua quadra com a gente <span aria-hidden="true">↗</span></button><p class="small muted">Manifestação de interesse sem compromisso.</p></div><div class="partner-art"><img src="assets/quadra.webp" alt="Espaço esportivo ilustrativo" loading="lazy"><span>Conectando espaços e pessoas.</span></div></div></section>
+    <section class="section container final-cta"><p class="eyebrow">05 / FAÇA PARTE DO COMEÇO</p><h2>Seu próximo jogo <em>começa aqui.</em></h2><p class="section-intro">Deixe seu contato para demonstrar interesse e autorizar o envio de futuras atualizações sobre o projeto.</p><button class="btn btn-primary" type="button" data-open="athlete">Quero conhecer o Sport Match</button></section>
+  </main>
+  <footer><div class="container footer-grid"><div><a class="footer-brand" href="#inicio">SPORT<span>MATCH</span></a><p>Projeto acadêmico · Empreendedorismo<br>Sistemas de Informação · UFVJM · Diamantina, MG</p></div><div><button class="text-btn" type="button" id="privacyButton">Uso dos dados e privacidade</button><p id="storageMode" class="small muted" role="status">Verificando modo de registro…</p><div id="demoTools" hidden><button class="text-btn" id="exportDemo" type="button">Exportar testes locais (CSV)</button> · <button class="text-btn" id="clearDemo" type="button">Apagar testes locais</button></div></div></div></footer>
+  <dialog id="interestDialog" aria-labelledby="dialogTitle"><div class="dialog-inner"><button type="button" class="close" data-close aria-label="Fechar formulário">×</button><p class="eyebrow">PROJETO ACADÊMICO · UFVJM</p><h2 id="dialogTitle"></h2><p id="dialogDescription" class="muted"></p><p id="dialogMode" class="small muted"></p><form id="interestForm"><div id="interestFields"></div><label class="consent"><input name="consent" type="checkbox" required><span>Autorizo o uso dos dados informados pela equipe acadêmica para esta pesquisa e para contato sobre o projeto. Li o aviso de <button type="button" class="text-btn" id="privacyInForm">privacidade</button>.</span></label><button class="btn btn-primary full" type="submit">Enviar interesse</button><p class="form-status" role="status"></p></form></div></dialog>
+  <dialog id="privacyDialog" aria-labelledby="privacyTitle"><div class="dialog-inner"><button type="button" class="close" data-close aria-label="Fechar aviso">×</button><p class="eyebrow">TRANSPARÊNCIA</p><h2 id="privacyTitle">Uso dos dados</h2><p> Os dados fornecidos nos formulários serão armazenados em uma planilha privada do Google e utilizados pela equipe da Sport Match para fins de validação acadêmica do projeto.</p><p> A pesquisa de disposição a pagar não solicita identificação pessoal e não realiza cobranças ou compromissos financeiros.</p><button class="btn btn-primary full" type="button" data-close>Fechar</button></div></dialog>
+</body>
+</html>
